@@ -1,0 +1,9 @@
+[build]
+builder = "dockerfile"
+dockerfilePath = "Dockerfile"
+buildTarget = "production"
+
+[deploy]
+startCommand = "celery -A app.workers.celery_app worker --loglevel=info --concurrency=2 --without-gossip --without-mingle"
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 10
